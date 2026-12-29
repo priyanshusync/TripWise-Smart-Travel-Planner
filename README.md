@@ -24,7 +24,7 @@ Planning a trip usually requires jumping between separate weather sites, currenc
 - **Saved Trips & LocalStorage Persistence:** Save, open, edit, duplicate, export (JSON), and delete trips. Handles corrupted LocalStorage data safely.
 - **Loading, Error, Empty & Retry States:** Visible skeleton loaders, helpful empty states, toast notifications, and retry buttons across API sections.
 
-## Advanced Features Included
+## Features Included
 
 1. Destination comparison (`Promise.allSettled`)
 2. Debounced search with `AbortController` cancellation
@@ -38,47 +38,3 @@ Planning a trip usually requires jumping between separate weather sites, currenc
 10. Favourite destinations
 11. Duplicate trip functionality
 12. Export / Import JSON backup & Print itinerary (`@media print`)
-
----
-
-## APIs Used
-
-| API | Purpose | Key Required |
-|---|---|---|
-| [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) | City search, coordinates, timezone, population | No |
-| [Open-Meteo Weather API](https://open-meteo.com/en/docs) | Current weather, hourly rain probability, 7-day forecast | No |
-| [Frankfurter API](https://www.frankfurter.dev/) | Live foreign exchange rates | No |
-| [OpenStreetMap Embed](https://www.openstreetmap.org/) | Interactive destination map preview | No |
-
----
-
-## File Structure
-
-```text
-TripWise/
-├── index.html   # Semantic HTML layout, SPA views, accessible modals
-├── style.css    # Design tokens, light/dark themes, responsive & print styles
-├── script.js    # Modular vanilla JS (state, APIs, validation, DOM, storage)
-└── README.md    # Documentation & architecture notes
-```
-
-## How to Run
-
-1. Open `TripWise/index.html` directly in any modern browser, **or**
-2. Serve with VS Code **Live Server** extension (`Right-click index.html → Open with Live Server`).
-
----
-
-## Architecture & Viva Quick Summary
-
-- **State Management:** Single centralized `state` object separates non-editable remote API data (`weather`, `currency`, `searchResults`) from editable LocalStorage data (`trips`, `favourites`, `theme`, `tempUnit`).
-- **Async JavaScript:** `async/await` with `fetch`, `try/catch/finally`, `Promise.all` (parallel weather + currency on city select), `Promise.allSettled` (independent compare cards), and `AbortController` (request cancellation).
-- **DOM Manipulation & Events:** Zero inline event handlers. Uses `addEventListener` and event delegation (`e.target.closest("[data-action]")`) for dynamic cards, dropdowns, trips, and activity lists.
-- **Validation & Security:** Client-side validation for search, currency, activity, and trip forms. User/API text is escaped with `escapeHtml()` before rendering.
-- **Responsive Behaviour:** Desktop sidebar collapses into a slide-out drawer with a mobile bottom navigation bar at `<= 768px`, and the 7-day forecast strip scrolls horizontally on narrow screens.
-
-## Known Limitations & Future Improvements
-
-- Currency conversion uses the latest daily rate published by Frankfurter API (some currencies like AED/PKR may not be supported by ECB/Frankfurter).
-- Activity costs are stored in the trip's single budget currency without automatic per-activity FX conversion.
-- Future upgrades: drag reordering within the same day's timeline, backend sync/authentication, and offline service worker caching.
