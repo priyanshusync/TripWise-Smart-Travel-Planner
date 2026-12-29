@@ -37,4 +37,4 @@ Planning a trip usually requires jumping between separate weather sites, currenc
 9. OpenStreetMap embedded map preview
 10. Favourite destinations
 11. Duplicate trip functionality
-12. Export / Import JSON backup & Print itinerary (`@media print`)
+12. Export / Import JSON backup & Print itinerary
